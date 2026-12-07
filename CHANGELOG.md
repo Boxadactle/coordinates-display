@@ -1,3 +1,3 @@
 ## Changelog
-- Fix time renderer not respecting text padding config
-- Update to 26.2
+- Update to 26.3
+- Add support for Vulkan Rendering
