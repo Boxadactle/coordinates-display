@@ -4,7 +4,7 @@ plugins {
     // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
     id 'net.neoforged.moddev' version '2.0.148' apply false
 
-    id "me.modmuss50.mod-publish-plugin" version "0.8.4"
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
     id "com.github.breadmoirai.github-release" version "2.5.2"
 }
 
@@ -35,6 +35,7 @@ publishMods {
         minecraftVersions.addAll(project.game_versions.split(","))
         changelogType = "markdown"
         javaVersions.add(JavaVersion.current())
+        client.set(true)
     }
 
     def mrOptions = modrinthOptions {
