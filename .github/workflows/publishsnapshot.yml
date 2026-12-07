@@ -21,8 +21,11 @@ jobs:
       - name: Set up gradlew
         run: chmod +x ./gradlew
 
-      - name: Build and Publish with Gradle
-        run: ./gradlew build publish
+      - name: Build with Gradle
+        run: ./gradlew build
+
+      - name: Publish with Gradle
+        run: ./gradlew publish
         env:
           MAVEN_USER: ${{ secrets.MAVEN_USERNAME }}
           MAVEN_PASS: ${{ secrets.MAVEN_PASSWORD }}
