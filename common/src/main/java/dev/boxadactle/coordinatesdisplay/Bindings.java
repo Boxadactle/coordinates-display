@@ -21,9 +21,9 @@ public class Bindings {
     public static final KeyMapping coordinatesGUIKeybind = new KeyMapping("key.coordinatesdisplay.coordinatesgui", InputConstants.KEY_C, CATEGORY);
     public static final KeyMapping markGuiKeybind = new KeyMapping("key.coordinatesdisplay.markpos", InputConstants.KEY_B, CATEGORY);
 
-    public static final KeyMapping copyLocation = new KeyMapping("key.coordinatesdisplay.copypos", -1, CATEGORY);
-    public static final KeyMapping sendLocation = new KeyMapping("key.coordinatesdisplay.sendpos", -1, CATEGORY);
-    public static final KeyMapping copyPosTp = new KeyMapping("key.coordinatesdisplay.copypostp", -1, CATEGORY);
+    public static final KeyMapping copyLocation = new KeyMapping("key.coordinatesdisplay.copypos", InputConstants.UNKNOWN.getValue(), CATEGORY);
+    public static final KeyMapping sendLocation = new KeyMapping("key.coordinatesdisplay.sendpos", InputConstants.UNKNOWN.getValue(), CATEGORY);
+    public static final KeyMapping copyPosTp = new KeyMapping("key.coordinatesdisplay.copypostp", InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     public static final KeyMapping changeHudPosition = new KeyMapping("key.coordinatesdisplay.changeHudPos", InputConstants.KEY_F9, CATEGORY);
     public static final KeyMapping cycleDisplayMode = new KeyMapping("key.coordinatesdisplay.cycleDisplayMode", InputConstants.KEY_M, CATEGORY);

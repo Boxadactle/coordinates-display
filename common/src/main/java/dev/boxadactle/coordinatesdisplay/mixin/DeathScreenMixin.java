@@ -25,7 +25,7 @@ public class DeathScreenMixin extends Screen {
     @Inject(at = @At("RETURN"), method = "init")
     private void init(CallbackInfo ci) {
         if (CoordinatesDisplay.CONFIG.get().displayPosOnDeathScreen) {
-            addRenderableWidget(new Button.Builder(Component.translatable("button.coordinatesdisplay.copy"), (button) -> {
+            addRenderableWidget(Button.builder(Component.translatable("button.coordinatesdisplay.copy"), (button) -> {
                 button.setMessage(Component.translatable("button.coordinatesdisplay.copied"));
                 button.active = false;
 
@@ -40,7 +40,7 @@ public class DeathScreenMixin extends Screen {
     }
 
     @Inject(at = @At("RETURN"), method = "extractRenderState")
-    private void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (CoordinatesDisplay.CONFIG.get().displayPosOnDeathScreen) {
             DecimalFormat d = new DecimalFormat("0.00");
 

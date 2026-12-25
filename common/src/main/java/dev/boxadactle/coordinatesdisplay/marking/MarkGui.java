@@ -110,7 +110,7 @@ public class MarkGui extends BOptionScreen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float v) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
             AbstractWidget w1 = (AbstractWidget)this.widget1;
             AbstractWidget w2 = (AbstractWidget)this.widget2;
             AbstractWidget w3 = (AbstractWidget)this.widget3;
@@ -125,9 +125,9 @@ public class MarkGui extends BOptionScreen {
             w3.setX(getX() + 2 * (getWidth() / 3) + p1);
             w3.setY(getY());
             w3.setWidth(getWidth() / 3 - p1);
-            w1.extractRenderState(guiGraphics, mouseX, mouseY, v);
-            w2.extractRenderState(guiGraphics, mouseX, mouseY, v);
-            w3.extractRenderState(guiGraphics, mouseX, mouseY, v);
+            w1.extractRenderState(guiGraphics);
+            w2.extractRenderState(guiGraphics);
+            w3.extractRenderState(guiGraphics);
         }
     }
 }

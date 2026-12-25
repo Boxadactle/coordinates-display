@@ -64,8 +64,11 @@ public class PositionScreen extends BOptionScreen implements HudHelper {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        super.extractRenderState(guiGraphics, i, j, f);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+
+        int i = guiGraphics.mouseX();
+        int j = guiGraphics.mouseY();
 
         if (moveHud(i, j)) {
             Rect<Integer> rect = Clamps.clampRect(
