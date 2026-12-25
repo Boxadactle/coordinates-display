@@ -25,8 +25,8 @@ public class PlaceholderIntegerField extends BIntegerField {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor p_93657_, int mouseX, int mouseY, float delta) {
-        super.extractWidgetRenderState(p_93657_, mouseX, mouseY, delta);
+    public void extractWidgetRenderState(GuiGraphicsExtractor p_93657_) {
+        super.extractWidgetRenderState(p_93657_);
 
         if (getValue().isBlank()) {
             p_93657_.text(

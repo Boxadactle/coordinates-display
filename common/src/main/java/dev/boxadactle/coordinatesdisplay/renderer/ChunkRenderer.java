@@ -1,5 +1,7 @@
 package dev.boxadactle.coordinatesdisplay.renderer;
 
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.ViewArea;
 import dev.boxadactle.boxlib.layouts.RenderingLayout;
 import dev.boxadactle.boxlib.layouts.component.LayoutContainerComponent;
 import dev.boxadactle.boxlib.layouts.component.ParagraphComponent;
@@ -15,8 +17,6 @@ import dev.boxadactle.coordinatesdisplay.position.Position;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ChunkPos;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @HudDisplayMode(
         value = "chunk",
@@ -65,27 +65,24 @@ public class ChunkRenderer implements HudRenderer {
             // Chunks[C]
             Component chunks = definition(translation("chunks"));
 
-            String var1 = ClientUtils.getClient().level != null ? ClientUtils.getClient().level.gatherChunkSourceStats() : "Chunks[C] W: 0/0";
+            ClientLevel level = ClientUtils.getClient().level;
 
-            Pattern chunksPattern = Pattern.compile("Client Chunk Cache: (\\d+), (\\d+)");
-            Matcher chunksMatcher = chunksPattern.matcher(var1);
-            boolean var3 = chunksMatcher.find();
-            Component cached = definition(translation("chunks.cached", value(var3 ? chunksMatcher.group(1) : "0")));
-            Component memory = definition(translation("chunks.memory", value(var3 ? chunksMatcher.group(2) : "0")));
+            int cacheSize = level != null ? level.getChunkSource().getMaxChunksCount() : 0;
+            int chunksLoaded = level != null ? level.getChunkSource().getLoadedChunksCount() : 0;
+            Component cached = definition(translation("chunks.cached", value(Integer.toString(cacheSize))));
+            Component memory = definition(translation("chunks.memory", value(Integer.toString(chunksLoaded))));
 
             right.addComponent(new ParagraphComponent(2, chunks, cached, memory));
 
             // C
             Component c = definition(translation("c"));
 
-            String var2 = ClientUtils.getClient().level != null ? ClientUtils.getClient().levelExtractor.sectionStatistics() : "C: 0/0";
+            ViewArea viewArea = level != null ? ClientUtils.getClient().levelRenderer.viewArea() : null;
 
-            // why is this field private mojang
-            Pattern cPattern = Pattern.compile("C: (\\d+)/(\\d+) \\(s\\)");
-            Matcher cMatcher = cPattern.matcher(var2);
-            boolean var4 = cMatcher.find();
-            Component rendered = definition(translation("c.rendered", value(var4 ? cMatcher.group(1) : "0")));
-            Component loaded = definition(translation("c.loaded", value(var4 ? cMatcher.group(2) : "0")));
+            int renderedSections = viewArea != null ? ClientUtils.getClient().levelExtractor.countRenderedSections() : 0;
+            int totalSections = viewArea != null ? viewArea.size() : 0;
+            Component rendered = definition(translation("c.rendered", value(Integer.toString(renderedSections))));
+            Component loaded = definition(translation("c.loaded", value(Integer.toString(totalSections))));
 
             right.addComponent(new ParagraphComponent(2, c, rendered, loaded));
 
