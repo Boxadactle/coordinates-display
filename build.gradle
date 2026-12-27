@@ -1,11 +1,10 @@
 plugins {
     // see https://fabricmc.net/develop/ for new versions
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT' apply false
+    id 'net.fabricmc.fabric-loom' version '1.20.2' apply false
     // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '2.0.148' apply false
+    id 'net.neoforged.moddev' version '2.0.151' apply false
 
     id "me.modmuss50.mod-publish-plugin" version "2.2.1"
-    id "com.github.breadmoirai.github-release" version "2.5.2"
 }
 
 subprojects {
@@ -13,6 +12,7 @@ subprojects {
     apply plugin: 'idea'
     apply plugin: 'java-library'
     apply plugin: 'maven-publish'
+    apply plugin: 'me.modmuss50.mod-publish-plugin'
 
     repositories {
         mavenCentral()
@@ -26,7 +26,7 @@ def snapshotenv = System.getenv("IS_SNAPSHOT_PUBLISH")
 def snapshotRepo = snapshotenv ? snapshotenv.toBoolean() : true
 
 publishMods {
-    changelog = new File(rootProject.rootDir, project.changelog_file).text
+    changelog = new File(rootProject.rootDir, changelog_file).text
     type = STABLE
 
     def cfOptions = curseforgeOptions {
@@ -42,15 +42,15 @@ publishMods {
         accessToken = System.getenv("MODRINTH_TOKEN")
         projectId = project.project_id_modrinth
         minecraftVersions.addAll(project.game_versions.split(","))
+        environment = CLIENT_ONLY
     }
 
     curseforge("curseforgeFabric") {
         from cfOptions
         file project(":fabric")
         modLoaders.addAll("fabric", "quilt")
-        requires {
-            slug = "fabric-api"
-        }
+        requires('fabric-api')
+
         displayName = "[Fabric ${project.minecraft_version}] v${project.version}"
     }
 
@@ -65,9 +65,7 @@ publishMods {
         from mrOptions
         file project(":fabric")
         modLoaders.addAll("fabric", "quilt")
-        requires {
-            slug = "fabric-api"
-        }
+        requires('fabric-api')
         displayName = "[Fabric ${project.minecraft_version}] v${project.version}"
     }
 
@@ -77,28 +75,14 @@ publishMods {
         modLoaders.add("neoforge")
         displayName = "[Neoforge ${project.minecraft_version}] v${project.version}"
     }
-}
 
-githubRelease {
-    owner = "Boxadactle"
-    repo = "coordinates-display"
-    tagName = "$project.version"
-    targetCommitish = "dev"
-    releaseName = "${mod_name} $project.version"
-    generateReleaseNotes = true
-    body = """${mod_name} $project.version for Minecraft $minecraft_version
+    github {
+        accessToken.set(System.getenv("GITHUB_TOKEN"))
+        repository.set("Boxadactle/coordinates-display")
+        commitish.set("dev")
 
-${new File(rootProject.rootDir, project.changelog_file).text}
-"""
-    authorization = "Token ${System.getenv("GITHUB_TOKEN")}"
+        displayName = "CoordinatesDisplay v${project.version} for Minecraft $minecraft_version"
 
-    var files = []
-    for (String platform : project.enabled_platforms.split(',')) {
-        files += fileTree("$platform/build/libs") {
-            include "*$project.version*"
-        }
+        allowEmptyFiles = true
     }
-    releaseAssets = files
-
-//    dryRun = true
 }

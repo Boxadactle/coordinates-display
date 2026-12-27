@@ -1,11 +1,11 @@
-name: Publish to Snapshot Maven
-on: [ workflow_dispatch ]
+name: Compile
+on: [ push, pull_request ]
 
 permissions:
   contents: read
 
 jobs:
-  publishmaven:
+  compile:
 
     runs-on: ubuntu-latest
 
@@ -21,24 +21,5 @@ jobs:
       - name: Set up gradlew
         run: chmod +x ./gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew build
-
-      - name: Publish with Gradle
-        run: ./gradlew publish
-        env:
-          MAVEN_USER: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PASS: ${{ secrets.MAVEN_PASSWORD }}
-          IS_SNAPSHOT_PUBLISH: true
-
-      - name: Upload fabric
-        uses: actions/upload-artifact@v4
-        with:
-          name: fabric-build
-          path: fabric/build/libs
-
-      - name: Upload neoforge
-        uses: actions/upload-artifact@v4
-        with:
-          name: neoforge-build
-          path: neoforge/build/libs
+      - name: Compile java
+        run: ./gradlew compileJava

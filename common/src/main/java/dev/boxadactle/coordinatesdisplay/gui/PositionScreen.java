@@ -64,10 +64,10 @@ public class PositionScreen extends BOptionScreen implements HudHelper {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        super.extractRenderState(guiGraphics, i, j, f);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
-        if (moveHud(i, j)) {
+        if (moveHud(guiGraphics.mouseX(), guiGraphics.mouseY())) {
             Rect<Integer> rect = Clamps.clampRect(
                     x, y,
                     CoordinatesDisplay.HUD.getWidth(),
@@ -92,7 +92,7 @@ public class PositionScreen extends BOptionScreen implements HudHelper {
                 scale
         );
 
-        if (CoordinatesDisplay.HUD.isHovered(i, j)) {
+        if (CoordinatesDisplay.HUD.isHovered(guiGraphics.mouseX(), guiGraphics.mouseY())) {
             var stack = guiGraphics.pose();
 
             stack.pushMatrix();

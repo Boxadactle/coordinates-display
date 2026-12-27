@@ -1,3 +1,2 @@
 ## Changelog
-- Update to 26.3
-- Add support for Vulkan Rendering
+- Update to 26.4.1

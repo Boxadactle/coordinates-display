@@ -15,7 +15,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 @SuppressWarnings("unused")
@@ -47,7 +47,7 @@ public class CoordinatesDisplayNeoforge {
         }
 
         @SubscribeEvent(priority = EventPriority.LOW)
-        public static void renderHud(RenderGuiEvent.Post event) {
+        public static void renderHud(RenderHudEvent.Post event) {
            CoordinatesDisplay.renderHud(event.getGuiGraphics());
         }
 

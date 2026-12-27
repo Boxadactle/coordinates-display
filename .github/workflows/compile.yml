@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - uses: actions/checkout@v7
 
       - name: Set up JDK 25
@@ -24,4 +23,3 @@ jobs:
 
       - name: Compile java
         run: ./gradlew compileJava
-

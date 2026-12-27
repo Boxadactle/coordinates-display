@@ -63,3 +63,14 @@ sourceSets.configureEach {
 dependencies {
     implementation "dev.boxadactle:Boxlib-neoforge:$boxlib_version"
 }
+
+publishMods {
+    github {
+        accessToken = providers.environmentVariable("GITHUB_TOKEN")
+
+        // Specify the root project's GitHub task to upload files to
+        parent project(":").tasks.named("publishGithub")
+
+        file project(":neoforge")
+    }
+}

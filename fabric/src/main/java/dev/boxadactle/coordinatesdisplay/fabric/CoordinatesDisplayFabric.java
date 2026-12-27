@@ -20,7 +20,7 @@ public class CoordinatesDisplayFabric implements ModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(this::checkBindings);
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(CoordinatesDisplay.MOD_ID, "hud"), (g, d) -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(CoordinatesDisplay.MOD_ID, "hud"), (g) -> {
             if (CoordinatesDisplay.shouldHudRender) {
                 CoordinatesDisplay.renderHud(g);
             }
