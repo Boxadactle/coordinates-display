@@ -1,11 +1,18 @@
-name: Compile
-on: [ push, pull_request ]
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+# This workflow will build a Java project with Gradle and cache/restore any dependencies to improve the workflow execution time
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-gradle
+
+name: Publish
+on: [ workflow_dispatch ]
 
 permissions:
   contents: read
 
 jobs:
-  compile:
+  publish:
 
     runs-on: ubuntu-latest
 
@@ -21,5 +28,28 @@ jobs:
       - name: Set up gradlew
         run: chmod +x ./gradlew
 
-      - name: Compile java
-        run: ./gradlew compileJava
+      - name: Build and Publish with Gradle
+        run: ./gradlew build publishMods
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.REPOSITORY_TOKEN }}
+
+      - name: Build and Publish with Gradle
+        run: ./gradlew publish
+        env:
+          MAVEN_USER: ${{ secrets.MAVEN_USERNAME }}
+          MAVEN_PASS: ${{ secrets.MAVEN_PASSWORD }}
+          IS_SNAPSHOT_PUBLISH: false
+
+      - name: Upload fabric
+        uses: actions/upload-artifact@v4
+        with:
+          name: fabric-build
+          path: fabric/build/libs
+
+      - name: Upload neoforge
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoforge-build
+          path: neoforge/build/libs
